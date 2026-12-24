@@ -91,7 +91,7 @@ def main() -> None:
     desc2 = "with the dynamic character of a four-door coupé."
     centered(draw, desc, 3230, font("ariali.ttf", 17), fill=(58, 58, 58))
     centered(draw, desc2, 3310, font("ariali.ttf", 17), fill=(58, 58, 58))
-    draw.line((320, 3488, W-320, 3488), fill=(190, 190, 187), width=3)
+    draw.line((320, 3700, W-320, 3700), fill=(190, 190, 187), width=3)
 
     # The footer carries only verified identity details; all performance
     # numbers from the mockup are omitted. The final QR is inserted after the
@@ -102,10 +102,10 @@ def main() -> None:
         ("BODY STYLE", "FOUR-DOOR COUPÉ", 2320),
     ]
     for label, value, cx in footer:
-        draw.text((cx, 3610), label, font=font("arialbd.ttf", 13), fill=MID, anchor="mt")
-        draw.text((cx, 3690), value, font=font("arial.ttf", 17), fill=INK, anchor="mt")
+        draw.text((cx, 3890), label, font=font("arialbd.ttf", 13), fill=MID, anchor="mt")
+        draw.text((cx, 3970), value, font=font("arial.ttf", 17), fill=INK, anchor="mt")
     for cx in (985, 1875):
-        draw.line((cx, 3600, cx, 3815), fill=(190, 190, 187), width=2)
+        draw.line((cx, 3880, cx, 4095), fill=(190, 190, 187), width=2)
 
     qr_path = ASSETS / "qr_final.png"
     if FINAL and not qr_path.exists():
@@ -114,7 +114,7 @@ def main() -> None:
         qr = Image.open(qr_path).convert("RGB")
         qr = qr.resize((290, 290), Image.Resampling.NEAREST)
         # The source QR already has its four-module quiet zone.
-        page.paste(qr, (W-350, 3570))
+        page.paste(qr, (W-350, 3845))
 
     page.save(OUTPUT, dpi=(DPI, DPI), optimize=True)
     if FINAL:

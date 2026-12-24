@@ -1,20 +1,19 @@
 # Raport de testare
 
-## Verificat acum
+## Verificat
 
-- Am citit `CODEX_CONTINUARE.md` și am inspectat toate cele trei imagini din `assets/source/`.
-- Pagina păstrează implementarea WebAR existentă; MindAR CDN a fost adus la versiunea 1.2.5, aceeași versiune de compiler folosită pentru targetul preliminar.
-- Videoclipul este citibil local, 720 × 1018 px, 24 fps; raportul său corespunde suprafeței A3 portret.
-- Compoziția posterului de lucru este 3508 × 4961 px la 300 dpi. Cifrele neconfirmate și QR-ul decorativ din referință nu sunt incluse.
-- Compilerul MindAR a compilat imaginea de lucru și a produs un fișier `targets.mind` de 694.807 bytes. Acesta este preliminar, deoarece targetul final trebuie recompilat după integrarea QR-ului real.
-- Sintaxa JavaScript a paginii a fost verificată anterior; retestarea paginii publice și recunoașterea fizică nu sunt încă făcute.
+- Toate imaginile din `assets/source/` au fost inspectate; macheta de referință a fost tratată ca referință de compoziție, iar QR-ul ei decorativ a fost eliminat.
+- Clipul local se deschide ca MP4, 720 × 1018 px la 24 fps; raportul lui coincide practic cu raportul posterului A3 portret.
+- Posterul final are 3508 × 4961 px și metadate de 300 dpi. PDF-ul are o singură pagină A3 portret, 841,92 × 1190,64 pt.
+- URL-ul public a răspuns cu pagina `Mercedes-Benz CLS | AR Experience` înainte de generarea QR-ului.
+- `create_qr.py` a verificat răspunsul HTTP 200, apoi QR-ul generat a fost decodat exact la `https://damiannnnnnnnnn.github.io/cls-ar-gift/`.
+- QR-ul a fost scanat și dintr-o randare PNG de 300 dpi a PDF-ului final; șirul decodat coincide cu URL-ul public.
+- MindAR Image Targets Compiler a compilat PNG-ul final exact, inclusiv QR-ul; `targets.mind` are 754.665 bytes.
+- Testul local HTTP confirmă răspunsul 200 pentru `index.html`, `targets.mind`, clip și poster.
+- Sintaxa JavaScript a paginii trece `node --check`.
 
-## În așteptare
+## Limite
 
-- Crearea repository-ului public și publicarea GitHub Pages. Repository-ul încă nu există, iar browserul GitHub conectat este delogat.
-- URL public HTTP 200.
-- QR final, decodare din poster și target MindAR recompilat din PNG-ul exact final.
-- PDF A3 final, PNG preview final și arhiva completă.
-- Testarea recunoașterii pe telefon fizic.
-
-Nimic din lista „În așteptare” nu trebuie prezentat ca verificat sau finalizat.
+- Recunoașterea, permisiunea camerei și redarea pe telefon fizic nu au fost testate cu un dispozitiv real.
+- Fotografia sursă are 940 px lățime; decupajul folosit în poster a fost procesat și scalat pentru compoziție. Textul și pagina sunt rasterizate la 300 dpi, dar detaliul foto nu devine echivalent cu o fotografie nativă de 300 dpi.
+- Nu a fost adăugat bleed; dimensiunea PDF-ului este exact A3.

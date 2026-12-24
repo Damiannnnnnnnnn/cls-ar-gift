@@ -1,8 +1,5 @@
-Stare la 24.12.2026: pagina și posterul de lucru sunt pregătite local. Repository-ul public nu există încă; browserul GitHub necesită autentificare.
+Proiect publicat la https://damiannnnnnnnnn.github.io/cls-ar-gift/ . Repository: https://github.com/Damiannnnnnnnnn/cls-ar-gift
 
-Nu există încă poster_A3_final.pdf, poster_A3_preview.png sau QR final. Fișierul targets.mind actual este provizoriu și trebuie compilat din posterul final cu QR.
+GitHub Pages folosește branch-ul main și folderul /(root). URL-ul public a răspuns cu pagina Mercedes-Benz CLS | AR Experience înainte de generarea QR-ului.
 
-Repository dorit: Damiannnnnnnnnn/cls-ar-gift
-URL planificat, neverificat: https://damiannnnnnnnnn.github.io/cls-ar-gift/
-
-După autentificarea utilizatorului în GitHub: creează repository-ul public, publică din main/(root), verifică URL-ul HTTPS, generează și decodează QR-ul, reconstruiește posterul final, recompilă targetul MindAR și republică toate fișierele.
+Pentru actualizări, publică schimbările pe main. După orice schimbare a posterului, regenerează QR-ul numai după reverificarea URL-ului public și compilează targets.mind din PNG-ul final exact.

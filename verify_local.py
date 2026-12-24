@@ -15,7 +15,13 @@ thread.start()
 try:
     base = f"http://127.0.0.1:{server.server_port}/"
     results = {}
-    for name in ("index.html", "targets.mind", "assets/ADR_23_AR.mp4", "poster_A3_working.png"):
+    for name in (
+        "index.html",
+        "targets.mind",
+        "assets/ADR_23_AR.mp4",
+        "poster_A3_final.png",
+        "poster_A3_final.pdf",
+    ):
         with urlopen(base + name, timeout=15) as response:
             results[name] = (response.status, response.headers.get("Content-Type"), len(response.read()))
     print(results)

@@ -2,7 +2,7 @@
 
 Proiect WebAR cu MindAR, video ancorat pe imaginea posterului și poster plat A3. Sursa grafică este în `assets/source/`; fotografia decupată pentru compoziție este `assets/processed/masina_decupata.png`.
 
-Starea curentă: macheta este în `poster_A3_working.png`. Repository-ul a fost creat; publicarea Pages, QR-ul și exporturile de tipar urmează. `targets.mind` este compilat din această machetă de lucru și va fi recompilat din imaginea finală exactă după ce QR-ul este adăugat.
+Starea curentă: posterul final, QR-ul și targetul MindAR sunt generate. URL public: <https://damiannnnnnnnnn.github.io/cls-ar-gift/>. Pages folosește `main` și rădăcina repository-ului.
 
 ## Fișiere
 
@@ -13,6 +13,7 @@ Starea curentă: macheta este în `poster_A3_working.png`. Repository-ul a fost 
 - `targets.mind` — target de lucru acum; se compilează din nou din PNG-ul final exact.
 - `assets/qr_final.png` — se generează după verificarea URL-ului public.
 - `create_poster.py`, `create_qr.py` — scripturi de generare și validare a livrabilelor.
+- `requirements.txt` — dependențele Python pentru export.
 
 ## Publicare GitHub Pages
 
@@ -22,8 +23,10 @@ Repository dorit: <https://github.com/Damiannnnnnnnnn/cls-ar-gift>
 
 Pentru actualizare: înlocuiește fișierele din repository cu cele din această arhivă și publică schimbările pe `main`. Dacă posterul se schimbă, recompilarea `targets.mind` din PNG-ul final este obligatorie.
 
+Pentru regenerarea materialelor: `python -m pip install -r requirements.txt`, apoi `python create_qr.py https://damiannnnnnnnnn.github.io/cls-ar-gift/` și `python create_poster.py --final`. Targetul se recompilează din `poster_A3_final.png` cu [MindAR Image Targets Compiler](https://hiukim.github.io/mind-ar-js-doc/tools/compile/).
+
 ## Testare
 
-Deschide URL-ul HTTPS pe telefon, acceptă permisiunea camerei și ține posterul complet în cadru. Clipul pornește mut, iar butonul „Activează sunetul” cere o interacțiune explicită. „Reia videoclipul” repornește clipul; la pierderea targetului, clipul se oprește. Testul pe telefon fizic trebuie notat separat de verificarea statică locală.
+Deschide URL-ul HTTPS pe telefon, acceptă permisiunea camerei și ține posterul complet în cadru. Clipul pornește mut, iar butonul „Activează sunetul” cere o interacțiune explicită. „Reia videoclipul” repornește clipul; la pierderea targetului, clipul se oprește. Recunoașterea pe telefon fizic nu a fost executată în această sesiune.
 
-QR-ul din poster trebuie să decodeze exact la URL-ul public verificat. Nu folosi un QR până când pagina nu răspunde public cu HTTP 200.
+QR-ul din PDF-ul final a fost decodat și corespunde URL-ului public.
