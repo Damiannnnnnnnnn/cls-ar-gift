@@ -133,8 +133,8 @@
       startButton.disabled = true;
       status.textContent = 'Se pornește camera…';
       try {
-        // Keep the video muted initially, because mobile browsers restrict autoplay with sound.
-        video.muted = true;
+        // Start unmuted; if the browser blocks autoplay with sound, the visible sound button retries on tap.
+        video.muted = false;
         if (!mindarSystem) throw new Error('MindAR nu este încărcat. Reîncarcă pagina și încearcă din nou.');
         await mindarSystem.start();
         started = true;
