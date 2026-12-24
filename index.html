@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101010">
+  <title>Mercedes-Benz CLS | AR Experience</title>
+  <meta name="description" content="Experiență de realitate augmentată pentru posterul Mercedes-Benz CLS.">
+  <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    :root { color-scheme: dark; --bg:#0b0b0b; --fg:#f4f4f4; --muted:#bdbdbd; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--fg); font-family:Arial,Helvetica,sans-serif; }
+    #scene { position:fixed; inset:0; z-index:1; }
+    .panel { position:fixed; z-index:5; left:50%; transform:translateX(-50%); width:min(92vw,520px); text-align:center; }
+    #intro { top:env(safe-area-inset-top, 0px); padding:18px 18px 16px; background:linear-gradient(#080808f2,#080808b5,transparent); }
+    .brand { font-size:11px; letter-spacing:.28em; color:#d7d7d7; text-transform:uppercase; }
+    h1 { margin:7px 0 4px; font-family:Georgia,'Times New Roman',serif; font-size:26px; letter-spacing:.14em; font-weight:400; }
+    p { margin:0 auto; max-width:360px; color:var(--muted); font-size:13px; line-height:1.45; }
+    #actions { bottom:calc(18px + env(safe-area-inset-bottom, 0px)); display:flex; flex-direction:column; gap:9px; padding:0 12px; }
+    button { border:1px solid #c9c9c9; border-radius:999px; min-height:48px; padding:12px 20px; font-weight:700; letter-spacing:.04em; color:#111; background:#f4f4f4; cursor:pointer; }
+    button.secondary { color:#f4f4f4; background:#171717e8; }
+    button:disabled { opacity:.55; }
+    #status { color:#e6e6e6; font-size:12px; padding:0 12px; text-shadow:0 1px 5px #000; }
+    #soundButton { display:none; }
+    #replayButton { display:none; }
+    #error { display:none; color:#ffd4d4; background:#501818e8; border-radius:10px; padding:10px; font-size:13px; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <header id="intro" class="panel">
+    <div class="brand">Mercedes-Benz</div>
+    <h1>CLS</h1>
+    <p>Îndreaptă camera spre poster și descoperă videoclipul în realitate augmentată.</p>
+  </header>
+
+  <div id="actions" class="panel">
+    <div id="status">Apasă „Pornește experiența” și permite accesul la cameră.</div>
+    <button id="startButton">Pornește experiența AR</button>
+    <button id="soundButton" class="secondary">Activează sunetul</button>
+    <button id="replayButton" class="secondary">Reia videoclipul</button>
+    <div id="error" role="alert"></div>
+  </div>
+
+  <a-scene id="scene"
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; maxTrack: 1; filterMinCF: 0.0001; filterBeta: 0.001"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    embedded>
+    <a-assets>
+      <video id="arVideo" src="./assets/ADR_23_AR.mp4" preload="auto" playsinline webkit-playsinline loop crossorigin="anonymous"></video>
+    </a-assets>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-entity id="posterTarget" mindar-image-target="targetIndex: 0">
+      <!-- A3 portrait ratio: 297/420 = 0.707. Target width is normalized to 1. -->
+      <a-video id="videoPlane" src="#arVideo" width="1" height="1.41414" position="0 0 0.01" material="shader: flat; transparent: false"></a-video>
+    </a-entity>
+  </a-scene>
+
+  <script>
+  (() => {
+    const scene = document.querySelector('#scene');
+    const startButton = document.querySelector('#startButton');
+    const soundButton = document.querySelector('#soundButton');
+    const replayButton = document.querySelector('#replayButton');
+    const status = document.querySelector('#status');
+    const errorBox = document.querySelector('#error');
+    const video = document.querySelector('#arVideo');
+    const target = document.querySelector('#posterTarget');
+    let started = false;
+    let targetVisible = false;
+    let arReady = false;
+
+    const showError = (message) => {
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+    };
+
+    scene.addEventListener('arReady', () => {
+      arReady = true;
+      errorBox.style.display = 'none';
+      status.textContent = 'Camera pregătită. Îndreaptă telefonul spre poster.';
+    });
+    scene.addEventListener('arError', () => {
+      startButton.disabled = false;
+      status.textContent = 'Inițializarea AR a eșuat.';
+      showError('Nu am putut inițializa recunoașterea AR. Verifică permisiunea camerei, conexiunea HTTPS și reîncarcă pagina.');
+    });
+
+    target.addEventListener('targetFound', async () => {
+      targetVisible = true;
+      status.textContent = 'Poster recunoscut. Videoclipul este pornit.';
+      soundButton.style.display = 'block';
+      replayButton.style.display = 'block';
+      try { await video.play(); }
+      catch (_) { status.textContent = 'Poster recunoscut. Apasă butonul pentru a porni videoclipul.'; }
+    });
+
+    target.addEventListener('targetLost', () => {
+      targetVisible = false;
+      status.textContent = 'Caut posterul… Ține-l în cadru și evită reflexiile puternice.';
+      video.pause();
+      replayButton.style.display = 'none';
+    });
+
+    startButton.addEventListener('click', async () => {
+      if (started) return;
+      startButton.disabled = true;
+      status.textContent = 'Se pornește camera…';
+      try {
+        // Keep the video muted initially, because mobile browsers restrict autoplay with sound.
+        video.muted = true;
+        await scene.systems['mindar-image-system'].start();
+        started = true;
+        errorBox.style.display = 'none';
+        startButton.classList.add('hidden');
+        status.textContent = 'Îndreaptă camera spre posterul complet.';
+      } catch (err) {
+        startButton.disabled = false;
+        const denied = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
+        status.textContent = 'Nu s-a putut porni camera.';
+        showError(denied
+          ? 'Accesul la cameră a fost refuzat. Permite camera pentru acest site din setările browserului, apoi reîncearcă.'
+          : 'Camera nu a pornit. Deschide pagina în Safari sau Chrome, verifică HTTPS și permite accesul la cameră.');
+      }
+    });
+
+    soundButton.addEventListener('click', async () => {
+      try {
+        video.muted = false;
+        video.volume = 1;
+        if (targetVisible) await video.play();
+        soundButton.textContent = 'Sunet activ';
+        status.textContent = targetVisible ? 'Experiența AR rulează cu sunet.' : 'Sunet activat. Îndreaptă camera spre poster.';
+      } catch (_) {
+        showError('Sunetul nu a putut fi activat. Apasă din nou după ce posterul este recunoscut.');
+      }
+    });
+
+    replayButton.addEventListener('click', async () => {
+      if (!targetVisible) {
+        status.textContent = 'Îndreaptă camera spre poster înainte de reluare.';
+        return;
+      }
+      try {
+        video.currentTime = 0;
+        await video.play();
+        status.textContent = video.muted
+          ? 'Videoclip reluat fără sunet. Apasă „Activează sunetul” pentru pista audio.'
+          : 'Videoclip reluat cu sunet.';
+      } catch (_) {
+        showError('Videoclipul nu a putut fi reluat. Încearcă din nou după ce posterul este recunoscut.');
+      }
+    });
+
+    video.addEventListener('error', () => {
+      showError('Videoclipul nu s-a putut încărca. Verifică fișierul assets/ADR_23_AR.mp4 și reîncarcă pagina.');
+    });
+
+    window.addEventListener('online', () => {
+      if (!arReady && !started) status.textContent = 'Conexiunea a revenit. Poți porni experiența AR.';
+    });
+  })();
+  </script>
+</body>
+</html>

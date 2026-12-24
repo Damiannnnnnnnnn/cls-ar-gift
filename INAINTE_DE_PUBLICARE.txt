@@ -1,0 +1,8 @@
+Stare la 24.12.2026: pagina și posterul de lucru sunt pregătite local. Repository-ul public nu există încă; browserul GitHub necesită autentificare.
+
+Nu există încă poster_A3_final.pdf, poster_A3_preview.png sau QR final. Fișierul targets.mind actual este provizoriu și trebuie compilat din posterul final cu QR.
+
+Repository dorit: Damiannnnnnnnnn/cls-ar-gift
+URL planificat, neverificat: https://damiannnnnnnnnn.github.io/cls-ar-gift/
+
+După autentificarea utilizatorului în GitHub: creează repository-ul public, publică din main/(root), verifică URL-ul HTTPS, generează și decodează QR-ul, reconstruiește posterul final, recompilă targetul MindAR și republică toate fișierele.
