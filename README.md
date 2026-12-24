@@ -14,6 +14,7 @@ Starea curentă: posterul final, QR-ul și targetul MindAR sunt generate. URL pu
 - `assets/qr_final.png` — se generează după verificarea URL-ului public.
 - `create_poster.py`, `create_qr.py` — scripturi de generare și validare a livrabilelor.
 - `requirements.txt` — dependențele Python pentru export.
+- `verify_local.py`, `verify_live.py` — verificări HTTP locale și publice.
 
 ## Publicare GitHub Pages
 

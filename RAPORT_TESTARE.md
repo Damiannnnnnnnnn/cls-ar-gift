@@ -10,6 +10,7 @@
 - QR-ul a fost scanat și dintr-o randare PNG de 300 dpi a PDF-ului final; șirul decodat coincide cu URL-ul public.
 - MindAR Image Targets Compiler a compilat PNG-ul final exact, inclusiv QR-ul; `targets.mind` are 754.665 bytes.
 - Testul local HTTP confirmă răspunsul 200 pentru `index.html`, `targets.mind`, clip și poster.
+- Verificarea publică finală a confirmat HTTP 200 și hash SHA-256 identic pentru pagină, target, video, QR, PNG final, preview și PDF.
 - Sintaxa JavaScript a paginii trece `node --check`.
 
 ## Limite
