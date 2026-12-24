@@ -14,6 +14,7 @@ files = (
     "poster_A3_final.png",
     "poster_A3_preview.png",
     "poster_A3_final.pdf",
+    "assets/source/poster_A3_final_user.png",
 )
 
 for name in files:

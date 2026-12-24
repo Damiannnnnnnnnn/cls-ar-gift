@@ -1,4 +1,5 @@
 from pathlib import Path
+from shutil import copyfile
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -45,6 +46,17 @@ def draw_emblem(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int) -> None:
 
 
 def main() -> None:
+    supplied_final = SOURCE / "poster_A3_final_user.png"
+    if FINAL and supplied_final.is_file():
+        with Image.open(supplied_final) as supplied:
+            if supplied.size != (W, H):
+                raise ValueError(f"Posterul furnizat trebuie să aibă {W} x {H} px; are {supplied.size}.")
+            copyfile(supplied_final, ROOT / "poster_A3_final.png")
+            copyfile(supplied_final, ROOT / "poster_A3_preview.png")
+            supplied.convert("RGB").save(ROOT / "poster_A3_final.pdf", "PDF", resolution=DPI)
+        print(f"Poster final păstrat din fișierul furnizat: {supplied_final}")
+        return
+
     cutout_path = ASSETS / "processed" / "masina_decupata.png"
     if not cutout_path.exists():
         raise FileNotFoundError(f"Lipsește decupajul fotografiei: {cutout_path}")

@@ -21,6 +21,7 @@ try:
         "assets/ADR_23_AR.mp4",
         "poster_A3_final.png",
         "poster_A3_final.pdf",
+        "assets/source/poster_A3_final_user.png",
     ):
         with urlopen(base + name, timeout=15) as response:
             results[name] = (response.status, response.headers.get("Content-Type"), len(response.read()))

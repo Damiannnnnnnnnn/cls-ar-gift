@@ -27,6 +27,7 @@ FILES = (
     "assets/processed/masina_decupata.png",
     "assets/source/fotografie_originala_masina.webp",
     "assets/source/poster_referinta.png",
+    "assets/source/poster_A3_final_user.png",
     "assets/source/referinta_cu_rama.webp",
 )
 
